@@ -16,29 +16,65 @@
         <form id="download-form" class="input-group">
             <input type="text" id="url" name="url" placeholder="Paste YouTube link here..." class="form-control">
             <div class="settings-container" style="display:none;">
-                <select id="format" name="format" class="form-control">
-                    <option value="mp4">MP4</option>
-                    <option value="avi">AVI</option>
-                    <option value="mp3">MP3</option>
-                </select>
-                <select id="quality" name="quality" class="form-control" style="display:none;">
-                    <option value="">Loading...</option>
-                </select>
+                <div class="custom-dropdown">
+                    <div class="dropdown-selected" id="format-selected">
+                        <span>MP4</span>
+                        <div class="dropdown-arrow">▼</div>
+                    </div>
+                    <div class="dropdown-options" id="format-options">
+                        <div class="dropdown-option" data-value="mp4">MP4</div>
+                        <div class="dropdown-option" data-value="avi">AVI</div>
+                        <div class="dropdown-option" data-value="mp3">MP3</div>
+                    </div>
+                    <select id="format" name="format" style="display: none;">
+                        <option value="mp4">MP4</option>
+                        <option value="avi">AVI</option>
+                        <option value="mp3">MP3</option>
+                    </select>
+                </div>
+                <div class="custom-dropdown" id="quality-dropdown" style="display:none;">
+                    <div class="dropdown-selected" id="quality-selected">
+                        <span>Loading...</span>
+                        <div class="dropdown-arrow">▼</div>
+                    </div>
+                    <div class="dropdown-options" id="quality-options">
+                        <div class="dropdown-option" data-value="">Loading...</div>
+                    </div>
+                    <select id="quality" name="quality" style="display: none;">
+                        <option value="">Loading...</option>
+                    </select>
+                </div>
                 <button id="submit" type="submit" class="btn" style="display:none;">Recortar</button>
             </div>
         </form>
         <div id="preview-container" style="display:none;">
             <div id="video-preview">
-                <iframe id="youtube-preview" src="" frameborder="0" allowfullscreen></iframe>
+                <iframe id="youtube-preview" src="" title="YouTube video preview" allowfullscreen style="border: none;"></iframe>
             </div>
             <div id="sliders-container" style="display:none;">
                 <div class="slider-group">
-                    <label for="start-slider">Start: <span id="start-time">0s</span></label>
-                    <input type="range" id="start-slider" min="0" value="0" class="slider">
+                    <label for="start-slider">Início</label>
+                    <div class="slider-wrapper">
+                        <input type="range" id="start-slider" min="0" value="0" class="slider">
+                        <div class="time-inputs">
+                            <input type="number" id="start-minutes" min="0" max="999" value="0" placeholder="Min" step="1" pattern="[0-9]*" inputmode="numeric">
+                            <span>:</span>
+                            <input type="number" id="start-seconds" min="0" max="59" value="0" placeholder="Seg" step="1" pattern="[0-9]*" inputmode="numeric">
+                        </div>
+                    </div>
+                    <span id="start-time" class="time-display">0m 0s</span>
                 </div>
                 <div class="slider-group">
-                    <label for="end-slider">End: <span id="end-time">0s</span></label>
-                    <input type="range" id="end-slider" min="0" value="0" class="slider">
+                    <label for="end-slider">Fim</label>
+                    <div class="slider-wrapper">
+                        <input type="range" id="end-slider" min="0" value="0" class="slider">
+                        <div class="time-inputs">
+                            <input type="number" id="end-minutes" min="0" max="999" value="0" placeholder="Min" step="1" pattern="[0-9]*" inputmode="numeric">
+                            <span>:</span>
+                            <input type="number" id="end-seconds" min="0" max="59" value="0" placeholder="Seg" step="1" pattern="[0-9]*" inputmode="numeric">
+                        </div>
+                    </div>
+                    <span id="end-time" class="time-display">0m 0s</span>
                 </div>
             </div>
         </div>
