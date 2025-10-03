@@ -45,6 +45,13 @@ def download():
         ydl_opts = {
             'outtmpl': f'static/videos/%(title)s.%(ext)s',
             'cookiefile': 'cookies.txt',
+            'user_agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+            'http_headers': {
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+                'Accept-Language': 'en-us,en;q=0.5',
+                'Sec-Fetch-Mode': 'navigate',
+            },
         }
 
         if video_format == 'mp3':
@@ -68,17 +75,35 @@ def download():
         base, ext = os.path.splitext(original_filename)
         output_filename = f'{base}_cropped.{video_format}'
 
-        ffmpeg_command = [
-            'ffmpeg',
-            '-i', original_filename,
-            '-ss', str(start_time),
-            '-to', str(end_time),
-            '-c', 'copy' if video_format != 'mp3' else 'libmp3lame',
-            output_filename
-        ]
-
-        if video_format == 'avi':
-            ffmpeg_command[-3] = 'libxvid'
+        if video_format == 'mp3':
+            ffmpeg_command = [
+                'ffmpeg',
+                '-i', original_filename,
+                '-ss', str(start_time),
+                '-to', str(end_time),
+                '-c:a', 'libmp3lame',
+                '-b:a', '192k',
+                output_filename
+            ]
+        elif video_format == 'avi':
+            ffmpeg_command = [
+                'ffmpeg',
+                '-i', original_filename,
+                '-ss', str(start_time),
+                '-to', str(end_time),
+                '-c:v', 'libxvid',
+                '-c:a', 'libmp3lame',
+                output_filename
+            ]
+        else:
+            ffmpeg_command = [
+                'ffmpeg',
+                '-i', original_filename,
+                '-ss', str(start_time),
+                '-to', str(end_time),
+                '-c', 'copy',
+                output_filename
+            ]
 
         subprocess.run(ffmpeg_command, check=True)
 
@@ -106,6 +131,13 @@ def get_qualities():
             'format': 'best',
             'quiet': True,
             'cookiefile': 'cookies.txt',
+            'user_agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+            'http_headers': {
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+                'Accept-Language': 'en-us,en;q=0.5',
+                'Sec-Fetch-Mode': 'navigate',
+            },
         }
         
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
